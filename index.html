@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Study Companion — Study Smarter, Not Harder</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>" />
+  <script>if (localStorage.getItem('ssc_theme') === 'dark') { document.documentElement.setAttribute('data-theme', 'dark'); }</script>
+</head>
+
+<body>
+
+  <!-- ══ NAVIGATION ══════════════════════════════════════════════════════ -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <div class="logo-icon">📚</div>
+        Smart Study
+      </a>
+
+      <button class="nav-toggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="timer.html">⏱ Timer</a></li>
+        <li><a href="focus-tracker.html">🎯 Focus</a></li>
+        <li><a href="progress.html">📈 Progress</a></li>
+        <li><a href="todo.html">✅ Tasks</a></li>
+        <li><a href="developers.html">👥 Team</a></li>
+        <li><a href="project-overview.html">Overview</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-outline btn-sm">Login</a>
+        <a href="login.html" class="btn btn-primary btn-sm">Sign Up</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ══ HERO ════════════════════════════════════════════════════════════ -->
+  <section class="hero">
+    <div class="container" style="display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center">
+      <div class="hero-content">
+        <div class="hero-eyebrow">🎓 Built for Students</div>
+        <h1>
+          Your Simple<br>
+          <span class="highlight">Study Tracker</span>
+        </h1>
+        <p>
+          A straightforward app to keep track of your study sessions, manage your assignments, and see how much time
+          you're actually putting in.
+        </p>
+        <div class="hero-actions">
+          <a href="login.html" class="btn btn-primary btn-lg">🚀 Start Studying</a>
+          <a href="login.html" class="btn btn-outline btn-lg">Login / Sign Up</a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-illustration">
+          <div class="hero-illus-inner">📚</div>
+          <!-- floating cards -->
+          <div class="hero-card-float c1">
+            <span>⏱</span>
+            <span>Focus Timer</span>
+          </div>
+          <div class="hero-card-float c2">
+            <span style="color:#34C98D">✓</span>
+            <span>3 tasks done today</span>
+          </div>
+          <div class="hero-card-float c3">
+            <span>📈</span>
+            <span>8.5 hrs this week</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ FEATURES ════════════════════════════════════════════════════════ -->
+  <section class="index-section" style="background:var(--bg-alt);padding:80px 0">
+    <div class="container">
+      <div class="index-section-header">
+        <span class="eyebrow">Core Features</span>
+        <h2>Tools to get your work done</h2>
+        <p>We built the essentials to help you organize your time and actually focus.</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon blue">⏱</div>
+          <h3>Focus Timer</h3>
+          <p>Basic timers (Stopwatch, Pomodoro, Countdown) to run while you study.</p>
+          <a href="timer.html"
+            style="display:inline-flex;align-items:center;gap:6px;margin-top:14px;font-size:0.85rem;font-weight:600;color:var(--primary)">
+            Try it now →
+          </a>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon green">🎯</div>
+          <h3>Focus Tracker</h3>
+          <p>Manually log the time you spend on each subject so you know where your hours go.</p>
+          <a href="focus-tracker.html"
+            style="display:inline-flex;align-items:center;gap:6px;margin-top:14px;font-size:0.85rem;font-weight:600;color:var(--primary)">
+            Track focus →
+          </a>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon amber">📈</div>
+          <h3>Study Analytics</h3>
+          <p>Simple weekly and monthly charts to see if you're hitting your study goals.</p>
+          <a href="progress.html"
+            style="display:inline-flex;align-items:center;gap:6px;margin-top:14px;font-size:0.85rem;font-weight:600;color:var(--primary)">
+            View progress →
+          </a>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon coral">✅</div>
+          <h3>Task Manager</h3>
+          <p>A simple to-do list that compares how long you thought a task would take versus how long it actually did.
+          </p>
+          <a href="todo.html"
+            style="display:inline-flex;align-items:center;gap:6px;margin-top:14px;font-size:0.85rem;font-weight:600;color:var(--primary)">
+            Manage tasks →
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ BENEFITS ════════════════════════════════════════════════════════ -->
+  <section class="benefits-section">
+    <div class="container">
+      <div class="index-section-header">
+        <span class="eyebrow">The Goal</span>
+        <h2>Why we built this</h2>
+        <p>We wanted a no-nonsense way to keep track of our own coursework.</p>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px">
+        <div class="benefit-item">
+          <div class="benefit-dot">🎯</div>
+          <div>
+            <h4 style="font-weight:700;margin-bottom:6px">Less Distraction</h4>
+            <p style="font-size:0.875rem;color:var(--text-muted)">
+              Just start a timer and put your phone away. It's that simple.
+            </p>
+          </div>
+        </div>
+
+        <div class="benefit-item">
+          <div class="benefit-dot">📊</div>
+          <div>
+            <h4 style="font-weight:700;margin-bottom:6px">Honest Tracking</h4>
+            <p style="font-size:0.875rem;color:var(--text-muted)">
+              Stop guessing how much you studied. The charts show your real hours.
+            </p>
+          </div>
+        </div>
+
+        <div class="benefit-item">
+          <div class="benefit-dot">🏆</div>
+          <div>
+            <h4 style="font-weight:700;margin-bottom:6px">Get Things Done</h4>
+            <p style="font-size:0.875rem;color:var(--text-muted)">
+              Keep your to-do list alongside your timers so everything is in one place.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ CTA ══════════════════════════════════════════════════════════════ -->
+  <section style="background:linear-gradient(135deg,#3D5BD6 0%,#5B7BF0 50%,#9BB5FF 100%);padding:80px 0">
+    <div class="container" style="text-align:center;color:white">
+      <h2 style="font-size:2.2rem;font-weight:800;margin-bottom:16px">
+        Want to try it out?
+      </h2>
+      <p style="font-size:1.05rem;opacity:0.85;max-width:480px;margin:0 auto 36px">
+        Log in or create an account to start tracking your study time locally.
+      </p>
+      <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap">
+        <a href="login.html"
+          style="background:var(--card);color:var(--primary);padding:14px 32px;border-radius:10px;font-weight:700;font-size:1rem;display:inline-flex;align-items:center;gap:8px;">
+          🚀 Get Started Free
+        </a>
+        <a href="developers.html"
+          style="background:rgba(255,255,255,0.15);color:white;padding:14px 32px;border-radius:10px;font-weight:600;font-size:1rem;border:1.5px solid rgba(255,255,255,0.3);display:inline-flex;align-items:center;gap:8px;">
+          Meet the Team
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ FOOTER ═══════════════════════════════════════════════════════════ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo" style="font-size:1.1rem">
+            <div class="logo-icon">📚</div>
+            Smart Study Companion
+          </a>
+          <p>A simple class project to help track focus time, manage tasks, and organize studying.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Pages</h4>
+          <ul>
+            <li><a href="timer.html">⏱ Timer</a></li>
+            <li><a href="focus-tracker.html">🎯 Focus Tracker</a></li>
+            <li><a href="progress.html">📈 Progress</a></li>
+            <li><a href="todo.html">✅ To-Do List</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Project</h4>
+          <ul>
+            <li><a href="developers.html">👥 Developers</a></li>
+            <li><a href="project-overview.html">Project Overview</a></li>
+            <li><a href="login.html">Login / Sign Up</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Smart Study Companion — Software Development Project</span>
+        <span>Built by Siam, Rafid & Hasan</span>
+      </div>
+    </div>
+  </footer>
+
+    <script src="js/app.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,684 @@
+\documentclass[12pt,a4paper]{report}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{setspace}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage{xcolor}
+
+\onehalfspacing
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.85em}
+\setlength{\emergencystretch}{3em}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\sloppy
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    urlcolor=blue,
+    citecolor=black
+}
+
+\titleformat{\chapter}[display]
+  {\normalfont\bfseries\centering}
+  {\chaptertitlename\ \thechapter}
+  {14pt}
+  {\Large}
+
+\begin{document}
+
+% ------------------------------------------------------------
+% Front Page
+% ------------------------------------------------------------
+\begin{titlepage}
+    \centering
+    \vspace*{0.5cm}
+
+    {\large \textbf{Heaven's Light is Our Guide}}\\[1.5cm]
+
+    \includegraphics[width=0.22\textwidth]{ruet_logo.png}\\[1.2cm]
+
+    {\LARGE \textbf{Smart Study Companion}}\\[1.0cm]
+
+    {\large \textbf{By}}\\[0.5cm]
+
+    {\large
+    Md. Mobasseruzzaman Siam\\
+    (Student ID: 23100XX)\\[0.25cm]
+    Md. Tasnimul Hasan Rafid\\
+    (Student ID: 23100XX)\\[0.25cm]
+    Hasan Nasrullah\\
+    (Student ID: 23100XX)
+    }\\[1.0cm]
+
+    {\large \textbf{Software Development Project-I (ECE-2100)}}\\[1.0cm]
+
+    \begin{tabular}{>{\bfseries}l l}
+        Supervisor Name: & \underline{\hspace{7cm}} \\
+    \end{tabular}\\[1.5cm]
+
+    {\large
+    Rajshahi University of Engineering \& Technology\\
+    Faculty of Electrical \& Computer Engineering\\
+    Department of Electrical \& Computer Engineering\\
+    Rajshahi-6204
+    }\\[1.5cm]
+
+    {\large August 2025}
+
+    \vfill
+\end{titlepage}
+
+% ------------------------------------------------------------
+% Acknowledgment
+% ------------------------------------------------------------
+\chapter*{Acknowledgment}
+\addcontentsline{toc}{chapter}{Acknowledgment}
+
+First and foremost, we express our sincere gratitude to Almighty Allah for giving us the strength, patience, and ability to complete this project successfully.
+
+We would like to convey our deepest respect and appreciation to our honorable supervisor, \textbf{Md. Faysal Ahamed}, for his valuable guidance, continuous support, constructive suggestions, and encouragement throughout the development of this project. His direction helped us understand the proper approach to software development, project documentation, and practical implementation.
+
+We are also thankful to the Department of Electrical and Computer Engineering, Rajshahi University of Engineering \& Technology, for providing us with the opportunity to complete this project as part of the Software Development Project-I (ECE-2100) course.
+
+Finally, we would like to thank our teammates, classmates, friends, and family members for their cooperation, motivation, and support during the completion of this work.
+
+\clearpage
+
+% ------------------------------------------------------------
+% Table of Contents, Figures, Tables
+% ------------------------------------------------------------
+\tableofcontents
+\clearpage
+
+\listoffigures
+\addcontentsline{toc}{chapter}{List of Figures}
+\clearpage
+
+\listoftables
+\addcontentsline{toc}{chapter}{List of Tables}
+\clearpage
+
+% ------------------------------------------------------------
+% Abstract
+% ------------------------------------------------------------
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+
+Smart Study Companion is a browser-based study productivity web application designed to help students organize their study routine, manage tasks, track focus sessions, use study timers, and visualize progress. The project is implemented using HTML5, CSS3, and vanilla JavaScript, with Chart.js used for data visualization. Since the application has no backend server, all data is stored locally in the browser using localStorage.
+
+The system contains multiple modules: landing page, login/signup simulation, study timer, focus tracker, progress analytics, task manager, developer information page, and project overview page. The timer module includes stopwatch, Pomodoro, and countdown modes. The focus tracker records subject-wise study sessions and displays charts. The task manager supports task creation, editing, deletion, completion, and actual study time entry. The progress module combines saved study data and presents weekly or monthly analytics.
+
+The project emphasizes usability, clean interface design, modular code structure, local data persistence, and responsive layout for different device sizes. It is suitable as an academic frontend development project and demonstrates the practical use of core web technologies.
+
+\clearpage
+
+% ------------------------------------------------------------
+% Chapter 1
+% ------------------------------------------------------------
+\chapter{Introduction}
+
+\section{Introduction}
+
+Smart Study Companion is a student-focused web application that helps users manage their study activities in a simple and organized way. Students often need multiple tools to track time, manage tasks, and monitor progress. This project combines those features into a single browser-based application.
+
+The application includes study timers, focus tracking, progress charts, task management, and user interface pages for login, project overview, and team information. The design uses a soft academic visual style with cards, badges, navigation, and responsive layouts.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.8\textwidth]{home_hero.png}
+    \caption{Home page of Smart Study Companion}
+    \label{fig:home-hero}
+\end{figure}
+
+\section{Problem Statement}
+
+Many students struggle to maintain consistent study habits because they do not have a simple way to track study time, organize tasks, and observe productivity trends. Using separate tools for timers, task lists, and progress charts can be inconvenient and distracting. A lightweight integrated solution can help students plan and review study sessions more effectively.
+
+The problem addressed by this project is the lack of a simple, centralized, and visually clear study management tool for students.
+
+\section{Project Objectives and Outcomes}
+
+The main objectives of the project are:
+
+\begin{itemize}
+    \item To design a clean and user-friendly frontend interface for students.
+    \item To implement study timer tools such as stopwatch, Pomodoro timer, and countdown timer.
+    \item To create a focus tracking system where users can record subject-wise study sessions.
+    \item To create a task manager with estimated and actual time tracking.
+    \item To visualize study progress using charts.
+    \item To store user data locally using browser localStorage.
+    \item To make the website responsive for laptop, tablet, and mobile screens.
+    \item To document the project structure and implementation clearly.
+\end{itemize}
+
+Expected outcomes of the project include a complete frontend web application, modular JavaScript files, a shared CSS design system, browser-based persistence, responsive navigation, and project documentation in both Markdown and HTML format.
+
+\section{Significance of the Study}
+
+This project is significant because it demonstrates how basic web technologies can be used to build a practical productivity tool. It helps students understand frontend architecture, state management using localStorage, form validation, data visualization, modular scripting, responsive design, and project documentation.
+
+The application also has real-world usefulness because students can use it to record study sessions, complete tasks, and review progress over time.
+
+\section{Scope of the Project}
+
+The scope of this project is limited to frontend development. It does not include a backend server, database server, real authentication system, or cloud synchronization. The application runs directly in a browser and stores data on the user's device.
+
+Included features are landing page, login/signup simulation, demo account, study timers, focus session tracker, task manager, progress analytics, developer/team page, project overview page, and responsive mobile navigation.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.8\textwidth]{home_features.png}
+    \caption{Main features section on the home page}
+    \label{fig:home-features}
+\end{figure}
+
+% ------------------------------------------------------------
+% Chapter 2
+% ------------------------------------------------------------
+\chapter{Requirements and Tools}
+
+\section{Introduction}
+
+This chapter describes the software requirements, programming languages, frameworks, tools, and architecture used to develop Smart Study Companion. The project is intentionally lightweight and does not require backend installation.
+
+\section{Software Requirements}
+
+\begin{table}[H]
+\centering
+\caption{Software requirements}
+\label{tab:software-requirements}
+\begin{tabularx}{\textwidth}{|l|X|}
+\hline
+\textbf{Requirement} & \textbf{Description} \\
+\hline
+Web browser & Google Chrome, Microsoft Edge, Firefox, or any modern browser \\
+\hline
+Internet connection & Required for Chart.js CDN and Google Fonts \\
+\hline
+Code editor & Visual Studio Code or similar editor \\
+\hline
+Local file system & Required to open and edit project files \\
+\hline
+Optional live server & Useful for previewing the static website \\
+\hline
+\end{tabularx}
+\end{table}
+
+\section{Programming Languages and Frameworks}
+
+\begin{table}[H]
+\centering
+\caption{Programming languages and frameworks}
+\label{tab:languages-frameworks}
+\begin{tabularx}{\textwidth}{|l|X|}
+\hline
+\textbf{Technology} & \textbf{Use in Project} \\
+\hline
+HTML5 & Page structure and content \\
+\hline
+CSS3 & Styling, layout, responsive design, animations \\
+\hline
+JavaScript & Application logic and interactivity \\
+\hline
+Chart.js & Bar, doughnut, and line chart visualization \\
+\hline
+localStorage API & Browser-based data persistence \\
+\hline
+\end{tabularx}
+\end{table}
+
+This project does not use React, Vue, Angular, Node.js, PHP, Laravel, Django, or any backend framework.
+
+\section{Development Tools}
+
+\begin{table}[H]
+\centering
+\caption{Development tools}
+\label{tab:development-tools}
+\begin{tabularx}{\textwidth}{|l|X|}
+\hline
+\textbf{Tool} & \textbf{Purpose} \\
+\hline
+Visual Studio Code & Code editing \\
+\hline
+Browser developer tools & Testing layout, localStorage, and responsiveness \\
+\hline
+Git/GitHub & Optional source code version control \\
+\hline
+Markdown & Project documentation \\
+\hline
+\end{tabularx}
+\end{table}
+
+\section{System Architecture Overview}
+
+Smart Study Companion follows a static multi-page frontend architecture. Each HTML page loads the shared stylesheet \texttt{css/style.css}. Most pages also load \texttt{js/app.js}, which exposes common helper functions through the global \texttt{window.SSC} object. Feature pages load their own JavaScript files after \texttt{app.js}.
+
+Main architectural layers:
+
+\begin{enumerate}
+    \item Presentation layer: HTML pages and CSS layout.
+    \item Interaction layer: JavaScript event listeners and DOM updates.
+    \item Data layer: Browser localStorage.
+    \item Visualization layer: Chart.js charts.
+\end{enumerate}
+
+\begin{table}[H]
+\centering
+\caption{localStorage data keys}
+\label{tab:localstorage-keys}
+\begin{tabularx}{\textwidth}{|l|X|}
+\hline
+\textbf{localStorage Key} & \textbf{Purpose} \\
+\hline
+\texttt{ssc\_users} & Stores locally registered users \\
+\hline
+\texttt{ssc\_current\_user} & Stores the active logged-in user \\
+\hline
+\texttt{ssc\_focus\_sessions} & Stores focus session records \\
+\hline
+\texttt{ssc\_tasks} & Stores task records \\
+\hline
+\end{tabularx}
+\end{table}
+
+% ------------------------------------------------------------
+% Chapter 3
+% ------------------------------------------------------------
+\chapter{System Implementation}
+
+\section{Introduction}
+
+This chapter explains the implementation of the major modules of the Smart Study Companion website. The application is divided into separate HTML pages and JavaScript files to keep the code organized.
+
+The main shared files are \texttt{css/style.css} and \texttt{js/app.js}. The page-specific JavaScript files are \texttt{js/auth.js}, \texttt{js/timer.js}, \texttt{js/focus.js}, \texttt{js/progress.js}, and \texttt{js/todo.js}.
+
+\section{Module-wise Implementation}
+
+\begin{longtable}{|p{3.3cm}|p{4.7cm}|p{6.3cm}|}
+\caption{Module-wise implementation summary}
+\label{tab:module-summary}\\
+\hline
+\textbf{Module} & \textbf{Files} & \textbf{Main Function} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Module} & \textbf{Files} & \textbf{Main Function} \\
+\hline
+\endhead
+Landing page & \texttt{index.html} & Introduces the application and links to features \\
+\hline
+Authentication & \texttt{login.html}, \texttt{js/auth.js} & Simulates login, signup, and demo account \\
+\hline
+Shared utilities & \texttt{js/app.js} & Storage, toasts, date helpers, navigation, logout \\
+\hline
+Timer & \texttt{timer.html}, \texttt{js/timer.js} & Stopwatch, Pomodoro, countdown \\
+\hline
+Focus tracker & \texttt{focus-tracker.html}, \texttt{js/focus.js} & Adds sessions, calculates stats, renders charts \\
+\hline
+Progress analytics & \texttt{progress.html}, \texttt{js/progress.js} & Weekly/monthly charts and study summaries \\
+\hline
+Task manager & \texttt{todo.html}, \texttt{js/todo.js} & CRUD operations, completion, actual time modal \\
+\hline
+Team page & \texttt{developers.html} & Developer cards and project information \\
+\hline
+Project documentation page & \texttt{project-overview.html} & In-app explanation of project architecture \\
+\hline
+\end{longtable}
+
+\section{Frontend Feature Implementation}
+
+\subsection{Landing Page}
+
+The landing page is implemented in \texttt{index.html}. It contains the navigation bar, hero section, feature cards, benefits section, call-to-action section, and footer. The hero section presents the main idea of the application and includes floating visual cards for timer, task, and weekly progress highlights.
+
+The landing page was later improved for mobile screens by adjusting the hero floating cards so that they remain inside the illustration area.
+
+\subsection{Authentication Module}
+
+Authentication is implemented in \texttt{login.html} and \texttt{js/auth.js}. It is a frontend-only simulation. Signup data is stored in \texttt{ssc\_users}, and the current logged-in user is stored in \texttt{ssc\_current\_user}.
+
+The login form validates email and password fields. The signup form validates name, email, and password length. A demo account button creates a sample account and seeds sample focus session data.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.8\textwidth]{login_interface.png}
+    \caption{Login interface}
+    \label{fig:login-interface}
+\end{figure}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.8\textwidth]{signup_interface.png}
+    \caption{Signup or demo account interface}
+    \label{fig:signup-interface}
+\end{figure}
+
+\subsection{Timer Module}
+
+The timer module is implemented in \texttt{timer.html} and \texttt{js/timer.js}. It contains a stopwatch timer for open-ended study sessions, a Pomodoro timer for structured focus and break cycles, and a countdown timer for custom fixed-duration sessions.
+
+The countdown timer uses the Web Audio API to play a short sound when the timer ends. Timer data is not saved to localStorage.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.8\textwidth]{timer_page.png}
+    \caption{Study timer page}
+    \label{fig:timer-page}
+\end{figure}
+
+\subsection{Focus Tracker Module}
+
+The focus tracker is implemented in \texttt{focus-tracker.html} and \texttt{js/focus.js}. Users can enter subject, topic, and duration. Each session is saved as an object in \texttt{ssc\_focus\_sessions}.
+
+The page calculates total study hours, number of sessions, average duration, top subject, recent session list, subject-wise bar chart, and time distribution doughnut chart. User input is escaped before rendering to reduce risk from unsafe HTML injection.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.8\textwidth]{focus_tracker.png}
+    \caption{Focus tracker page with statistics and charts}
+    \label{fig:focus-tracker}
+\end{figure}
+
+\subsection{Task Manager Module}
+
+The task manager is implemented in \texttt{todo.html} and \texttt{js/todo.js}. It allows users to add, edit, delete, and complete tasks. Each task stores title, subject, estimated time, completion status, actual time, and dates.
+
+When the user completes a task, a modal asks for actual time spent. If actual time is entered, it is saved to the task and also added as a focus session.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.8\textwidth]{task_manager.png}
+    \caption{Task management page}
+    \label{fig:task-manager}
+\end{figure}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.8\textwidth]{task_completion_modal.png}
+    \caption{Task completion actual-time modal}
+    \label{fig:task-modal}
+\end{figure}
+
+\subsection{Progress Analytics Module}
+
+The progress module is implemented in \texttt{progress.html} and \texttt{js/progress.js}. It reads study data from focus sessions and completed tasks. It can show weekly or monthly progress.
+
+The page calculates total hours, active days, daily average, current streak, and daily study minutes. Charts are rendered with Chart.js.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.8\textwidth]{weekly_progress.png}
+    \caption{Weekly progress analytics page}
+    \label{fig:weekly-progress}
+\end{figure}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.8\textwidth]{monthly_progress.png}
+    \caption{Monthly progress analytics page}
+    \label{fig:monthly-progress}
+\end{figure}
+
+\subsection{Project Overview Page}
+
+A new project documentation page, \texttt{project-overview.html}, was added. This page explains the project architecture, file structure, modules, data model, limitations, and recent improvements. It is connected in the main navigation after the Team option.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.8\textwidth]{project_overview.png}
+    \caption{Project overview documentation page}
+    \label{fig:project-overview}
+\end{figure}
+
+\subsection{Responsive Design and Mobile Navigation}
+
+The website uses media queries in \texttt{css/style.css} to support laptops, tablets, and mobile screens. The responsive update improved fixed grids, inline grid layouts, cards, stats, task rows, session rows, timers, modals, footer, and developer avatars.
+
+The navigation bar was optimized for mobile screens. The hamburger menu now appears on the right side, opens a vertical mobile menu, animates when active, closes after link clicks, closes on outside click, and closes when the Escape key is pressed. It also updates \texttt{aria-expanded} for accessibility.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.8\textwidth]{mobile_navigation.png}
+    \caption{Responsive mobile navigation menu}
+    \label{fig:mobile-nav}
+\end{figure}
+
+\subsection{Developer Page}
+
+The developer page is implemented in \texttt{developers.html}. It displays team members, roles, short biographies, technology tags, and GitHub links. Team photos are stored in the \texttt{assets} folder.
+
+\subsection{Dark Mode Feature}
+
+The dark mode feature allows users to switch the application's visual theme between light and dark modes. This is designed to improve the user experience by reducing eye strain, which is especially beneficial for students studying in low-light environments. 
+
+The implementation relies on CSS variables and a data attribute (\texttt{data-theme="dark"}) applied to the root HTML document. In \texttt{css/style.css}, specific dark mode overrides are defined to adjust colors, backgrounds, and layout elements when the dark theme is active. The theme logic is managed in \texttt{js/app.js}, which handles the toggle button in the navigation menu (switching between sun and moon icons). To maintain persistence, the user's preference is saved in the browser's \texttt{localStorage} under the \texttt{ssc\_theme} key. Additionally, an inline script is present in all HTML pages to immediately apply the dark theme upon loading, effectively preventing any white flashes during page transitions.
+
+\subsection{Known Limitations}
+
+The application is frontend-only. Authentication is simulated and passwords are stored directly in localStorage. Therefore, the login system is not suitable for real production use. Also, completed task time may be counted twice in progress analytics because task completion can save actual time in both the task record and the focus session list. These issues are acceptable for a course-level frontend project but should be improved in a production version.
+
+% ------------------------------------------------------------
+% Chapter 4
+% ------------------------------------------------------------
+\chapter{Project Management and Participation}
+
+\section{Development Methodology}
+
+The project follows a simple incremental development methodology. The team first identified the required student productivity features, then divided the application into independent frontend modules. Each module was implemented using separate HTML and JavaScript files while sharing a common stylesheet and utility script.
+
+Development stages:
+
+\begin{enumerate}
+    \item Requirement analysis
+    \item UI design and page layout
+    \item Module-wise JavaScript implementation
+    \item localStorage data persistence
+    \item Chart.js visualization
+    \item Responsive design improvement
+    \item Documentation and report preparation
+\end{enumerate}
+
+\section{Timeline / Gantt Chart}
+
+\begin{table}[H]
+\centering
+\caption{Suggested project timeline}
+\label{tab:timeline}
+\begin{tabularx}{\textwidth}{|l|X|}
+\hline
+\textbf{Week} & \textbf{Work Completed} \\
+\hline
+Week 1 & Project idea selection and requirement analysis \\
+\hline
+Week 2 & Landing page and design system \\
+\hline
+Week 3 & Login/signup and shared utility functions \\
+\hline
+Week 4 & Timer module \\
+\hline
+Week 5 & Focus tracker module \\
+\hline
+Week 6 & Task manager module \\
+\hline
+Week 7 & Progress analytics and charts \\
+\hline
+Week 8 & Developer page, project overview, responsive fixes, final documentation \\
+\hline
+\end{tabularx}
+\end{table}
+
+\section{Team Roles and Contributions}
+
+\begin{table}[H]
+\centering
+\caption{Team roles and contributions}
+\label{tab:team-roles}
+\begin{tabularx}{\textwidth}{|l|l|X|}
+\hline
+\textbf{Team Member} & \textbf{Role} & \textbf{Contribution} \\
+\hline
+Md. Mobasseruzzaman Siam & Lead Developer and UI Designer & Visual design, layout, interface styling, component system \\
+\hline
+Md. Tasnimul Hasan Rafid & Logic and Data Layer Developer & JavaScript architecture, localStorage helpers, timer logic, focus tracking \\
+\hline
+Hasan Nasrullah & Feature Development and QA & Task management, progress page, responsive testing, content review \\
+\hline
+\end{tabularx}
+\end{table}
+
+\section{Attendance and Participation}
+
+\begin{table}[H]
+\centering
+\caption{Attendance and participation}
+\label{tab:attendance}
+\begin{tabularx}{\textwidth}{|l|X|}
+\hline
+\textbf{Team Member} & \textbf{Participation Summary} \\
+\hline
+Md. Mobasseruzzaman Siam & Participated in design, frontend structure, and page styling \\
+\hline
+Md. Tasnimul Hasan Rafid & Participated in JavaScript implementation and data handling \\
+\hline
+Hasan Nasrullah & Participated in feature testing, task module, and documentation \\
+\hline
+\end{tabularx}
+\end{table}
+
+% ------------------------------------------------------------
+% Chapter 5
+% ------------------------------------------------------------
+\chapter{References}
+
+\begin{enumerate}
+    \item MDN Web Docs, HTML documentation: \url{https://developer.mozilla.org/}
+    \item MDN Web Docs, CSS documentation: \url{https://developer.mozilla.org/}
+    \item MDN Web Docs, JavaScript documentation: \url{https://developer.mozilla.org/}
+    \item Chart.js documentation: \url{https://www.chartjs.org/docs/latest/}
+    \item Google Fonts: \url{https://fonts.google.com/}
+\end{enumerate}
+
+% ------------------------------------------------------------
+% Chapter 6
+% ------------------------------------------------------------
+\chapter{Appendices}
+
+\section*{Appendix A: Source Code / GitHub Link}
+\addcontentsline{toc}{section}{Appendix A: Source Code / GitHub Link}
+
+Source code location:
+
+\begin{verbatim}
+smart-study-companion-main/
+\end{verbatim}
+
+GitHub repository link:
+
+\begin{verbatim}
+Add your GitHub repository link here.
+\end{verbatim}
+
+\section*{Appendix B: Additional Screenshots}
+\addcontentsline{toc}{section}{Appendix B: Additional Screenshots}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.8\textwidth]{developer_page.png}
+    \caption{Developer/team page}
+    \label{fig:developer-page}
+\end{figure}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.8\textwidth]{mobile_home_hero.png}
+    \caption{Mobile home hero after responsive fixes}
+    \label{fig:mobile-home-hero}
+\end{figure}
+
+Optional additional screenshots may include the mobile task page, mobile focus tracker page, project overview lower sections, and demo account data after login.
+
+\section*{Appendix C: User Manual}
+\addcontentsline{toc}{section}{Appendix C: User Manual}
+
+\subsection*{How to Run the Website}
+
+\begin{enumerate}
+    \item Open the project folder.
+    \item Open \texttt{index.html} in a modern web browser.
+    \item Use the navigation bar to move between pages.
+    \item Use an internet connection so Chart.js and Google Fonts can load correctly.
+\end{enumerate}
+
+\subsection*{How to Use the Application}
+
+\begin{enumerate}
+    \item Open \texttt{login.html}.
+    \item Create an account or use the demo account.
+    \item Open the Timer page to use stopwatch, Pomodoro, or countdown timers.
+    \item Open the Focus Tracker page to add subject-wise study sessions.
+    \item Open the Tasks page to add and complete tasks.
+    \item Open the Progress page to view weekly or monthly charts.
+    \item Open the Project page to understand the system structure.
+    \item Open the Team page to view developer information.
+\end{enumerate}
+
+\section*{Appendix D: Screenshot Integration Checklist}
+\addcontentsline{toc}{section}{Appendix D: Screenshot Integration Checklist}
+
+Use 14 screenshots total for a complete report. Replace each boxed placeholder in this LaTeX file with the corresponding screenshot.
+
+\begin{longtable}{|p{0.8cm}|p{3.2cm}|p{5.2cm}|p{5.1cm}|}
+\caption{Screenshot integration plan}
+\label{tab:screenshot-plan}\\
+\hline
+\textbf{No.} & \textbf{Page} & \textbf{Capture What} & \textbf{Place in Report} \\
+\hline
+\endfirsthead
+\hline
+\textbf{No.} & \textbf{Page} & \textbf{Capture What} & \textbf{Place in Report} \\
+\hline
+\endhead
+1 & \texttt{index.html} & Desktop home hero section with navigation & Chapter 1, Figure \ref{fig:home-hero} \\
+\hline
+2 & \texttt{index.html} & Feature cards section showing Timer, Focus, Progress, Tasks & Chapter 1, Figure \ref{fig:home-features} \\
+\hline
+3 & \texttt{login.html} & Login form & Chapter 3, Figure \ref{fig:login-interface} \\
+\hline
+4 & \texttt{login.html} & Signup form or demo account button & Chapter 3, Figure \ref{fig:signup-interface} \\
+\hline
+5 & \texttt{timer.html} & Full timer page with stopwatch, Pomodoro, countdown & Chapter 3, Figure \ref{fig:timer-page} \\
+\hline
+6 & \texttt{focus-tracker.html} & Focus tracker after sample sessions are added & Chapter 3, Figure \ref{fig:focus-tracker} \\
+\hline
+7 & \texttt{todo.html} & Task manager with pending and completed task sections & Chapter 3, Figure \ref{fig:task-manager} \\
+\hline
+8 & \texttt{todo.html} & Actual-time modal after marking a task complete & Chapter 3, Figure \ref{fig:task-modal} \\
+\hline
+9 & \texttt{progress.html} & Weekly progress chart & Chapter 3, Figure \ref{fig:weekly-progress} \\
+\hline
+10 & \texttt{progress.html} & Monthly progress chart & Chapter 3, Figure \ref{fig:monthly-progress} \\
+\hline
+11 & \texttt{project-overview.html} & Top section of project overview page & Chapter 3, Figure \ref{fig:project-overview} \\
+\hline
+12 & Any main page & Mobile navigation menu opened & Chapter 3, Figure \ref{fig:mobile-nav} \\
+\hline
+13 & \texttt{developers.html} & Developer/team cards & Appendix B, Figure \ref{fig:developer-page} \\
+\hline
+14 & \texttt{index.html} & Mobile hero illustration showing fixed floating cards & Appendix B, Figure \ref{fig:mobile-home-hero} \\
+\hline
+\end{longtable}
+
+Recommended screenshot sizes are 1366 x 768 or 1440 x 900 for desktop screenshots and 390 x 844 or 412 x 915 for mobile screenshots. Before capturing Focus, Todo, and Progress screenshots, use the demo account or add sample sessions and tasks so that charts and lists are not empty.
+
+\end{document}
